@@ -1,0 +1,36 @@
+{
+  "critical_paths": [
+    "AGENTS.md",
+    ".agent/**",
+    ".agents/**",
+    ".codex/**",
+    ".github/workflows/**",
+    "bootstrap.sh",
+    "dot_*/**",
+    "dot_*",
+    ".chezmoiignore"
+  ],
+  "full": [
+    [
+      "zsh",
+      "-fn",
+      "dot_zshrc"
+    ],
+    [
+      "python3",
+      "-B",
+      "-c",
+      "import tomllib\nwith open('dot_config/starship.toml', 'rb') as config:\n    tomllib.load(config)\nprint('Starship TOML parsed')"
+    ]
+  ],
+  "notes": "Full needs zsh and Python 3.11 or newer. These gates parse shell and TOML only. Run chezmoi template checks separately in a disposable destination. Bootstrap and applying dotfiles can modify the host and are outside the gate.",
+  "project": "dotfiles",
+  "quick": [
+    [
+      "bash",
+      "-n",
+      "bootstrap.sh"
+    ]
+  ],
+  "version": 1
+}
